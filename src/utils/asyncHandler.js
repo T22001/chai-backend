@@ -1,8 +1,8 @@
-//promise wala 
+//promise wala It is a wrapper function.It helps you handle errors in async functions without writing try-catch everywhere.
 const asyncHandler = (requestHandler) => {
-    (req, res, next) => {
+    return (req, res, next) => {
         Promise.resolve(requestHandler(req, res, next))
-            .catch((err) => next(err))
+            .catch((err) => next(err)) //It catches the error ,Sends it to Express error middleware using next(err)
     }
 }
 

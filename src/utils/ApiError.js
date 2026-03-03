@@ -3,8 +3,8 @@ class ApiError extends Error {
         statusCode,
         message = "Something went wrong",
         errors = [],
-        statck = ""
-    ){
+        stack = ""
+    ) {
         super(message)
         this.statusCode = statusCode
         this.data = null
@@ -12,12 +12,13 @@ class ApiError extends Error {
         this.success = false;
         this.errors = errors
 
-        if(statck) {
-            this.statck = statck
-        } else{
-            Error.captureStackTrace(this, this.constructor)
+        //stack - trace == Where the error happened File name Line number
+        if (stack) {
+            this.stack = stack //If a stack is provided manually → use it.
+        } else {
+            Error.captureStackTrace(this, this.constructor) //Otherwise → automatically generate a stack trace using:
         }
     }
 }
 
-export {ApiError}
+export { ApiError }
